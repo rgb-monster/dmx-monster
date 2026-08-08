@@ -189,8 +189,8 @@
 <template>
     <div class="color-picker">
         <div class="color-mode" v-if="!monochrome">
-            <Btn icon="looks" :class="{active: localMode == 'hsl'}" @click.stop="setMode('hsl')" />
-            <Btn icon="tungsten" :class="{active: localMode == 'temp'}" @click.stop="setMode('temp')" />
+            <Btn icon="rainbow" :class="{active: localMode == 'hsl'}" @click.stop="setMode('hsl')" />
+            <Btn icon="lamp" :class="{active: localMode == 'temp'}" @click.stop="setMode('temp')" />
         </div>
         <div class="temp-sliders" v-if="localMode == 'temp'">
             <div class="range hue" :style="{background: `linear-gradient(to right, ${tempColors})`}">

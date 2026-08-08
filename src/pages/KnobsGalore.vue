@@ -208,7 +208,7 @@
                     {{ room.name }}
                 </Link>
                 <button class="flexer" @click="newRoom = {name: '', slug: ''}">
-                    <Icon name="add" filled="true" /> Add Room
+                    <Icon name="plus" filled="true" /> Add Room
                 </button>
             </div>
 

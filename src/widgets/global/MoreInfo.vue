@@ -26,7 +26,7 @@
         >
             <template #toggle>
                 <slot name="callout" />
-                <Icon name="help" v-if="!$slots.callout" />
+                <Icon name="circle-question-mark" v-if="!$slots.callout" />
             </template>
             <template #menu>
                 <slot />

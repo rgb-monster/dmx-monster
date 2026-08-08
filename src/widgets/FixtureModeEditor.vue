@@ -44,26 +44,26 @@
 
                 propIcons: {
                     custom: {icon: "settings"},
-                    dimmer: {icon: "flourescent"},
-                    focus: {icon: "center_focus_weak"},
-                    speed: {icon: "speed", label: "Speed"},
-                    zoom: {icon: "zoom_out_map"},
-                    rotation: {icon: "text_rotation_angledown", label: "Gobo Rotation"},
-                    prism: {icon: "hotel_class"},
-                    shutter: {icon: "visibility"},
-                    amber: {icon: "wb_twilight"},
-                    uv: {icon: "dark_mode", label: "UV"},
-                    spot: {icon: "flashlight_on", label: "Spot brightness"},
-                    strobe: {icon: "flash_on"},
-                    wash_strobe: {icon: "thunderstorm", label: "Wash Strobe"},
-                    gobo: {icon: "cruelty_free", label: "Gobo"},
-                    wheel: {icon: "attractions", label: "Color Wheel"},
+                    dimmer: {icon: "sun"},
+                    focus: {icon: "focus"},
+                    speed: {icon: "gauge", label: "Speed"},
+                    zoom: {icon: "zoom-in"},
+                    rotation: {icon: "rotate-cw", label: "Gobo Rotation"},
+                    prism: {icon: "pyramid"},
+                    shutter: {icon: "eye"},
+                    amber: {icon: "sunset"},
+                    uv: {icon: "moon", label: "UV"},
+                    spot: {icon: "flashlight", label: "Spot brightness"},
+                    strobe: {icon: "zap"},
+                    wash_strobe: {icon: "cloud-lightning", label: "Wash Strobe"},
+                    gobo: {icon: "rabbit", label: "Gobo"},
+                    wheel: {icon: "palette", label: "Color Wheel"},
 
-                    pan_coarse: {icon: "360", label: "Pan Coarse"},
-                    pan_fine: {icon: "360", label: "Pan Fine"},
+                    pan_coarse: {icon: "move-horizontal", label: "Pan Coarse"},
+                    pan_fine: {icon: "move-horizontal", label: "Pan Fine"},
 
-                    tilt_coarse: {icon: "u_turn_right", label: "Tilt Coarse"},
-                    tilt_fine: {icon: "u_turn_right", label: "Tilt Fine"},
+                    tilt_coarse: {icon: "move-vertical", label: "Tilt Coarse"},
+                    tilt_fine: {icon: "move-vertical", label: "Tilt Fine"},
                 },
             };
         },
@@ -326,7 +326,7 @@
                         <div class="actions">
                             <Dropdown class="plain modes-dropdown" menu-class="modes-dropdown-menu">
                                 <template #toggle>
-                                    <Icon name="more_vert" />
+                                    <Icon name="ellipsis-vertical" />
                                 </template>
                                 <template #menu>
                                     <button
@@ -334,7 +334,7 @@
                                         @click="setModeCustom(prop, idx, 'stop')"
                                         v-if="!mode.custom"
                                     >
-                                        <Icon name="add_location" />
+                                        <Icon name="map-pin-plus" />
                                         Custom stop
                                     </button>
 
@@ -343,18 +343,18 @@
                                         @click="setModeCustom(prop, idx, false)"
                                         v-if="mode.custom && prop.type != 'custom'"
                                     >
-                                        <Icon name="tune" />
+                                        <Icon name="sliders-horizontal" />
                                         Switch to {{ prop.type == "gobo" ? "gobo" : "color" }} mode
                                     </button>
 
                                     <button class="menu-item with-icon destructive" @click="removeMode(prop, idx)">
-                                        <Icon name="remove" />
+                                        <Icon name="x" />
                                         Remove Mode
                                     </button>
                                 </template>
                             </Dropdown>
 
-                            <button @click="addMode(prop, idx)" v-tooltip="'Add New Mode'"><Icon name="add" /></button>
+                            <button @click="addMode(prop, idx)" v-tooltip="'Add New Mode'"><Icon name="plus" /></button>
                         </div>
 
                         <Inp
@@ -440,14 +440,14 @@
                 <div class="flexer">
                     <Btn
                         @click="updateProp(idx, 'ui', !prop.ui)"
-                        :icon="prop.ui === false ? 'visibility_off' : 'visibility'"
+                        :icon="prop.ui === false ? 'eye-off' : 'eye'"
                         v-tooltip="prop.ui === false ? 'Hidden from UI' : 'Visible in UI'"
                     />
                 </div>
 
                 <Dropdown class="plain" menu-class="prop-settings-menu">
                     <template #toggle>
-                        <Icon name="more_horiz" />
+                        <Icon name="ellipsis" />
                     </template>
                     <template #menu>
                         <section style="display: grid">

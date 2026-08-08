@@ -570,37 +570,6 @@ let utils = {
         }
     },
 
-    async inlineIcon(name, filled) {
-        // for localhost development only since in prod we have a single static file
-        this._knownIcons = this._knownIcons || {};
-        let id = `${name}-${filled}`;
-        if (this._knownIcons[id]) {
-            return;
-        }
-        this._knownIcons[id] = true;
-
-        let path = `/material-icons/${name}/${filled ? "baseline" : "outline"}.svg`;
-        let data = await fetch(path);
-        let svg = await data.text();
-        if (!svg) {
-            return;
-        }
-        let contentsRe = /<svg[^>]*>(?<contents>(.)*)<\/svg>/;
-        let contents = contentsRe.exec(svg)?.groups.contents;
-
-        let symbol = document.createElementNS("http://www.w3.org/2000/svg", "symbol");
-        symbol.setAttribute("id", `icon-${name}${filled ? "-filled" : ""}`);
-        symbol.setAttribute("viewBox", "0 0 24 24");
-        symbol.innerHTML = contents;
-
-        if (!this._iconContainer) {
-            this._iconContainer = document.createElement("svg");
-            this._iconContainer.style["display"] = "none";
-            document.body.append(this._iconContainer);
-        }
-        this._iconContainer.appendChild(symbol);
-    },
-
     async sleep(seconds) {
         return new Promise(resolve => {
             setTimeout(resolve, seconds * 1000);

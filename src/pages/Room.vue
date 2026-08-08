@@ -312,7 +312,7 @@
         <div class="toolbar">
             <button class="flexer pill" @click="showDMXMapping = !showDMXMapping">
                 DMX Mapping
-                <Icon :name="!showDMXMapping ? 'expand_more' : 'expand_less'" />
+                <Icon :name="!showDMXMapping ? 'chevron-down' : 'chevron-up'" />
             </button>
 
             <div class="spacer" />

@@ -228,7 +228,7 @@
                         <slot name="toggle"></slot>
                     </div>
                     <div class="dropper">
-                        <Icon :name="open ? 'expand_less' : 'expand_more'" />
+                        <Icon :name="open ? 'chevron-up' : 'chevron-down'" />
                     </div>
                 </div>
             </button>

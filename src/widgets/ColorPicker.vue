@@ -61,7 +61,7 @@
                     @input="goodColor($event.target.value) ? update($event.target.value) : null"
                 />
                 <CopyPrompt :contents="modelOrValue" copied="Copied!">
-                    <Btn icon="content_copy" />
+                    <Btn icon="copy" />
                 </CopyPrompt>
                 <hr />
                 <Btn class="outline" @click="showMenu = false">Close</Btn>

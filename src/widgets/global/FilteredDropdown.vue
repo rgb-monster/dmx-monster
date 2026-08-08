@@ -358,7 +358,7 @@
                     tabindex="-1"
                 >
                     <span>{{ formatToken(token).label }}</span>
-                    <Icon name="clear" />
+                    <Icon name="x" />
                 </button>
 
                 <div class="token-entry">

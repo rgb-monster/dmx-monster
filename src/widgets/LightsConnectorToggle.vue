@@ -35,8 +35,8 @@
 <template>
     <div class="lights-connector-toggle">
         <template v-if="accessible">
-            <button class="lights-button" icon="toggle_on">
-                <Icon name="toggle_on" />
+            <button class="lights-button" icon="toggle-right">
+                <Icon name="toggle-right" />
                 <div>DMX connected!</div>
             </button>
         </template>
@@ -45,7 +45,7 @@
             <Dropdown class="plain">
                 <template #toggle>
                     <button class="lights-button not-connected" v-tooltip="'Turn On'" @click="checkCtrl">
-                        <Icon name="toggle_off" />
+                        <Icon name="toggle-left" />
                         <div>Not connected to DMX</div>
                     </button>
                 </template>

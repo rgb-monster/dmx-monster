@@ -61,35 +61,20 @@ self.addEventListener("fetch", event => {
 
     event.respondWith(
         (async () => {
-            if (requestURL.startsWith("https://fonts.gstatic.com/")) {
-                // for fonts we go cache -> network
+            // everything we need is served from our own origin now (icons are inlined in the
+            // bundle, fonts come from @fontsource), so a plain network -> cache is enough
+            let cache = await caches.open("offline");
+            try {
+                let response = await fetch(event.request);
+                cache.put(event.request.url, response.clone());
+                return response;
+            } catch (error) {
                 let cachedResponse = await caches.match(event.request);
                 if (cachedResponse) {
-                    // console.log("found in cache:", requestURL);
+                    //console.log("found in cache:", requestURL);
                     return cachedResponse;
-                }
-
-                let response = await fetch(event.request);
-                if (response.ok) {
-                    let cache = await caches.open("fonts");
-                    cache.put(event.request.url, response.clone());
-                }
-                return res;
-            } else {
-                // for everything else we go network -> cache
-                let cache = await caches.open("offline");
-                try {
-                    let response = await fetch(event.request);
-                    cache.put(event.request.url, response.clone());
-                    return response;
-                } catch (error) {
-                    let cachedResponse = await caches.match(event.request);
-                    if (cachedResponse) {
-                        //console.log("found in cache:", requestURL);
-                        return cachedResponse;
-                    } else {
-                        return new Response("", {status: 404});
-                    }
+                } else {
+                    return new Response("", {status: 404});
                 }
             }
         })()
