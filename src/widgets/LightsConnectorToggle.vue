@@ -1,4 +1,5 @@
 <script>
+    import {DMX} from "dmx-web-api";
     import {useConfig} from "@/stores/config.js";
     import {useDMX} from "@/stores/dmx.js";
 
@@ -8,6 +9,7 @@
             return {
                 config: useConfig(),
                 dmx: useDMX(),
+                backends: DMX.backends,
             };
         },
         computed: {
@@ -15,8 +17,9 @@
         },
 
         methods: {
-            checkCtrl(event) {
-                if (!event.ctrlKey) {
+            onToggleClick(event) {
+                // while disconnected a plain click connects, and ctrl+click opens the connection type menu
+                if (!this.accessible && !event.ctrlKey) {
                     event.preventDefault();
                     event.stopPropagation();
                     this.dmx.connect(true);
@@ -24,7 +27,7 @@
             },
 
             changeBackend(backend) {
-                this.config.setBackend(backend);
+                this.config.setBackend(backend.label);
                 this.dmx.accessible = false;
                 this.dmx.connect(true);
             },
@@ -34,33 +37,24 @@
 
 <template>
     <div class="lights-connector-toggle">
-        <template v-if="accessible">
-            <button class="lights-button" icon="toggle-right">
-                <Icon name="toggle-right" />
-                <div>DMX connected!</div>
-            </button>
-        </template>
-
-        <template v-else>
-            <Dropdown class="plain">
-                <template #toggle>
-                    <button class="lights-button not-connected" v-tooltip="'Turn On'" @click="checkCtrl">
-                        <Icon name="toggle-left" />
-                        <div>Not connected to DMX</div>
-                    </button>
-                </template>
-                <template #menu>
-                    <button
-                        v-for="(backend, idx) in backends"
-                        :key="idx"
-                        class="menu-item"
-                        @click="changeBackend(backend)"
-                    >
-                        {{ backend.label }}
-                    </button>
-                </template>
-            </Dropdown>
-        </template>
+        <Dropdown class="plain">
+            <template #toggle>
+                <button class="lights-button" :class="{'not-connected': !accessible}" @click="onToggleClick">
+                    <Icon :name="accessible ? 'toggle-right' : 'toggle-left'" />
+                    <div>{{ accessible ? "DMX connected!" : "Not connected to DMX" }}</div>
+                </button>
+            </template>
+            <template #menu>
+                <button
+                    v-for="(backend, idx) in backends"
+                    :key="idx"
+                    class="menu-item"
+                    @click="changeBackend(backend)"
+                >
+                    {{ backend.label }}
+                </button>
+            </template>
+        </Dropdown>
     </div>
 </template>
 

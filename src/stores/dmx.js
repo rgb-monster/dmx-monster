@@ -9,13 +9,12 @@ export const useDMX = defineStore("dmx", {
         return {
             config,
             connector: new DMX(),
-            backendLabel: config.backendLabel,
             accessible: false,
         };
     },
 
     getters: {
-        backendClass: state => DMX.backends.find(backend => backend.label == state.backendLabel) || DMX.backends[0],
+        backendClass: state => DMX.backends.find(backend => backend.label == state.config.backendLabel) || DMX.backends[0],
     },
 
     actions: {
